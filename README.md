@@ -4,7 +4,7 @@ A small vanilla PHP and MySQL helpdesk app with user accounts, roles, and ticket
 
 ## Requirements
 
-- PHP 8.1+ with PDO MySQL enabled
+- PHP 8.6+ with PDO MySQL enabled
 - MySQL 8+ (or a compatible MariaDB release)
 
 ## Configure
