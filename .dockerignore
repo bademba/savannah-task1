@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+!.env.example
+storage
+vendor
+node_modules
+*.log
+README.md

@@ -3,16 +3,22 @@ declare(strict_types=1);
 
 function loadEnv(string $path): array
 {
-    if (!is_file($path)) {
+    if (!is_file($path) && getenv('dbname') === false) {
         throw new RuntimeException('Missing .env file. Copy .env.example to .env and configure the database.');
     }
     $values = [];
-    foreach (file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-        $line = trim($line);
-        if ($line === '' || str_starts_with($line, '#')) continue;
-        if (!str_contains($line, '=')) continue;
-        [$key, $value] = explode('=', $line, 2);
-        $values[trim($key)] = trim(trim($value), "\"'");
+    if (is_file($path)) {
+        foreach (file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#')) continue;
+            if (!str_contains($line, '=')) continue;
+            [$key, $value] = explode('=', $line, 2);
+            $values[trim($key)] = trim(trim($value), "\"'");
+        }
+    }
+    foreach (['dbname', 'dbhost', 'dbport', 'dbpwd', 'dbuser', 'seedadminpwd'] as $key) {
+        $value = getenv($key);
+        if ($value !== false) $values[$key] = $value;
     }
     return $values;
 }
