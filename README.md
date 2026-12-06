@@ -36,6 +36,18 @@ php -S 127.0.0.1:8000 -t public
 
 Then open <http://127.0.0.1:8000>. Configure production web servers with `public/` as the document root so `.env`, source files, and setup scripts cannot be served directly.
 
+## Run with Docker
+
+The multi-stage Docker build installs the MySQL PDO extension in its build stage and packages PHP-FPM with Nginx in the runtime stage. Compose reads the database settings from the local `.env`, listens on port `25601` inside the container, and publishes it on host port `9111`.
+
+```sh
+docker compose up --build -d
+docker compose exec app php scripts/migrate.php
+docker compose exec app php scripts/seed.php
+```
+
+Open <http://127.0.0.1:9111>. Nginx access logs include ISO 8601 timestamps; Docker's JSON log driver timestamps container log records. To view logs, run `docker compose logs -f app`.
+
 ## Access rules
 
 - Signup always assigns the User role; signup never accepts a role from the browser.
