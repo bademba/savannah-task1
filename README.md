@@ -9,7 +9,7 @@ A small vanilla PHP and MySQL helpdesk app with user accounts, roles, and ticket
 
 ## Configure
 
-Copy `.env.example` to `.env` and set the connection values. The required keys are `dbname`, `dbhost`, `dbport`, and `dbpwd`. `dbuser` is optional and defaults to `root`.
+Copy `.env.example` to `.env` and set the connection values. The required database keys are `dbname`, `dbhost`, `dbport`, and `dbpwd`. `dbuser` is optional and defaults to `root`. Set `seedadminpwd` to the initial administrator password supplied for this task before running the seed script. `.env` is ignored by Git.
 
 ## Set up the database
 
@@ -20,22 +20,21 @@ php scripts/migrate.php
 php scripts/seed.php
 ```
 
-The migration creates the roles, users, and tickets tables. The seed script creates the Admin, User, and Read-only roles and this administrator:
+The migration creates the roles, users, and tickets tables. The seed script creates the Admin, User, and Read-only roles and the administrator account:
 
 - Email: `brian.ademba@gmail.com`
-- Password: `122333344@1111`
 
-The password is stored with PHP bcrypt. The seed script is safe to rerun; it resets the seeded administrator's password and role.
+The password is read from `seedadminpwd` in `.env` and stored with PHP bcrypt. The seed script is safe to rerun; it does not reset an existing administrator password. Both setup scripts only run from the command line.
 
 ## Start the app
 
 From the project directory:
 
 ```sh
-php -S 127.0.0.1:8000
+php -S 127.0.0.1:8000 -t public
 ```
 
-Then open <http://127.0.0.1:8000>.
+Then open <http://127.0.0.1:8000>. Configure production web servers with `public/` as the document root so `.env`, source files, and setup scripts cannot be served directly.
 
 ## Access rules
 
@@ -48,4 +47,6 @@ Then open <http://127.0.0.1:8000>.
 
 ## Security basics
 
-The app uses PDO prepared statements, bcrypt password hashing, session ID rotation at login, HTTP-only SameSite session cookies, output escaping, and CSRF tokens on forms that change data. Keep `.env` out of version control and serve the app over HTTPS outside local development.
+The app uses PDO prepared statements, bcrypt password hashing, strict PHP sessions, session ID rotation at login, HTTP-only SameSite session cookies, idle and absolute session expiry, output escaping, CSRF tokens on forms that change data, and browser security headers. Keep `.env` out of version control and serve the app over HTTPS outside local development.
+
+PHP's October 2026 security advisory reported critical unauthenticated remote code execution vulnerabilities (CVE-2026-109618 and CVE-2026-109619) in PHP itself. Keep the PHP runtime on a supported, fully patched release. The advisory also recommends disabling session upload progress in server-level PHP configuration and restricting request sizes at the web server or proxy layer; application code cannot fix runtime vulnerabilities.
