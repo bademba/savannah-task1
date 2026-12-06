@@ -9,7 +9,7 @@ A small vanilla PHP and MySQL helpdesk app with user accounts, roles, and ticket
 
 ## Configure
 
-Copy `.env.example` to `.env` and set the connection values. The required database keys are `dbname`, `dbhost`, `dbport`, and `dbpwd`. `dbuser` is optional and defaults to `root`. Set `seedadminpwd` to the initial administrator password supplied for this task before running the seed script. `.env` is ignored by Git.
+Copy `.env.example` to `.env` and set the connection values. Configure `dbname`, `dbhost`, `dbport`, `dbuser`, and `dbpwd` using the database credentials provided by your host. Use a dedicated database account with only the permissions this application needs; do not use the MySQL `root` account. Set `seedadminpwd` to the initial administrator password supplied for this task before running the seed script. `.env` is ignored by Git.
 
 ## Set up the database
 
