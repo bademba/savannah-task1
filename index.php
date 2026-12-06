@@ -148,5 +148,7 @@ try {
 } catch (Throwable $error) {
     error_log(get_class($error) . ': ' . $error->getMessage());
     $message=$error instanceof RuntimeException ? $error->getMessage() : 'The request could not be completed. Check the application log for details.';
-    http_response_code(400); layout('Something went wrong',function() use($message){ ?><section class="card"><p><?= e($message) ?></p><a class="button secondary" href="javascript:history.back()">Go back</a></section><?php });
+    $backUrl = in_array($page, ['login', 'signup'], true) ? 'index.php?page=' . $page : 'index.php?page=tickets';
+    $backLabel = $page === 'login' ? 'Return to sign in' : ($page === 'signup' ? 'Return to sign up' : 'Return to tickets');
+    http_response_code(400); layout('Something went wrong',function() use($message,$backUrl,$backLabel){ ?><section class="card"><p><?= e($message) ?></p><a class="button secondary" href="<?= e($backUrl) ?>"><?= e($backLabel) ?></a></section><?php });
 }
